@@ -285,41 +285,34 @@ body {
 
 
 /* =========================================================
-   MOBILE MENU
+   MOBILE MENU — alinhado com a referência
 ========================================================= */
 
 .mobile-nav-toggle {
-    position: fixed;
-
-    right: 20px;
-    top: 20px;
-
-    z-index: 9999;
-
-    width: 45px;
-    height: 45px;
-
     display: none;
-
-    align-items: center;
-    justify-content: center;
-
+    position: fixed;
+    right: 15px;
+    top: 15px;
+    z-index: 999999;
     border: 0;
-    border-radius: 5px;
-
-    background: rgba(0, 0, 0, 0.75);
-
-    color: #fff;
-
-    font-size: 27px;
-
+    background: none;
+    font-size: 24px;
+    transition: all 0.4s;
+    outline: none !important;
+    line-height: 1;
     cursor: pointer;
-
-    transition: 0.3s;
+    text-align: right;
+    color: #fff;
+    padding: 5px;
 }
 
-.mobile-nav-toggle:hover {
-    color: var(--accent-color);
+.mobile-nav-toggle.mobile-nav-active {
+    right: 35px;
+    color: #fff;
+}
+
+.mobile-nav-toggle i {
+    font-size: 28px;
 }
 
 
@@ -518,101 +511,95 @@ footer a {
    MOBILE
 ========================================================= */
 
-@media (max-width: 767px) {
+@media (max-width: 768px) {
 
-    .header-tops {
-        padding: 30px 20px;
+    .mobile-nav-toggle {
+        display: block;
     }
-
-
-    .header-tops h1 {
-        font-size: 36px;
-    }
-
-
-    .header-tops h2 {
-        font-size: 19px;
-
-        max-width: 90%;
-    }
-
-
-    /* Menu lateral */
 
     .nav-menu {
         position: fixed;
-
         top: 0;
-        right: -100%;
-
-        width: 280px;
-        height: 100vh;
-
+        right: -260px;
+        bottom: 0;
+        width: 260px;
+        height: auto;
         margin: 0;
-
-        padding: 90px 30px 30px;
-
+        padding: 100px 20px 20px 20px;
         display: block;
-
-        background: rgba(0, 0, 0, 0.96);
-
-        border-left:
-            1px solid rgba(18, 214, 64, 0.25);
-
-        z-index: 9998;
-
-        transition: right 0.3s ease;
+        background: rgba(0, 0, 0, 0.95);
+        overflow-y: auto;
+        border-left: 0;
+        transition: 0.3s;
+        z-index: 99999;
     }
 
-
-    .nav-menu ul {
-        flex-direction: column;
-
-        align-items: flex-start;
-
-        justify-content: flex-start;
-
-        gap: 20px;
+    /* O JavaScript do portefólio ativa esta classe no body. */
+    body.mobile-nav-active .nav-menu {
+        right: 0;
     }
 
+    .nav-menu > ul {
+        text-align: initial;
+        padding-right: 0;
+        padding-top: 50px;
+    }
+
+    .nav-menu > ul > li:first-child {
+        margin-top: 35px;
+    }
+
+    .nav-menu > ul > li {
+        display: block;
+        margin-bottom: 15px;
+        text-align: right;
+    }
 
     .nav-menu a {
-        font-size: 15px;
+        display: block;
+        position: relative;
+        color: rgba(255, 255, 255, 0.7);
+        padding: 10px 20px;
+        font-size: 14px;
+        font-weight: 500;
+        outline: none;
+        text-align: right;
     }
 
-
-    /* Botão */
-
-    .mobile-nav-toggle {
-        display: flex;
+    .nav-menu a:hover,
+    .nav-menu .active > a,
+    .nav-menu li:hover > a {
+        color: #12d640;
     }
 
-
-    /* Bloquear scroll */
+    .mobile-nav-toggle.mobile-nav-active i {
+        color: #12d640;
+    }
 
     body.mobile-nav-active {
         overflow: hidden;
     }
 
-
-    /* Abrir menu */
-
-    body.mobile-nav-active .nav-menu {
-        right: 0;
+    .header-tops {
+        padding: 30px 20px;
     }
 
+    .header-tops h1 {
+        font-size: 42px;
+    }
+
+    .header-tops h2 {
+        font-size: 21px;
+    }
 
     .social-links {
         margin-top: 25px;
     }
 
-
     .page-title {
         font-size: 30px;
     }
-
 }
-
 
 /* =========================================================
    MOBILE PEQUENO
@@ -624,16 +611,13 @@ footer a {
         font-size: 31px;
     }
 
-
     .header-tops h2 {
         font-size: 17px;
     }
 
-
     .nav-menu {
-        width: 250px;
+        width: 260px;
     }
-
 
     .page-title {
         font-size: 27px;
