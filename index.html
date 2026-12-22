@@ -340,7 +340,7 @@
              */
 
             ctx.fillStyle =
-                "rgba(0,0,0,0.06)";
+                "rgba(0,0,0,0.035)";
 
             ctx.fillRect(
                 0,
@@ -388,6 +388,8 @@
                 ctx.fillStyle =
                     matrixColor;
 
+                ctx.shadowColor = matrixColor;
+                ctx.shadowBlur = 9;
 
                 ctx.fillText(
                     character,
@@ -411,6 +413,8 @@
                 drops[i]++;
 
             }
+
+            ctx.shadowBlur = 0;
 
         }
 
