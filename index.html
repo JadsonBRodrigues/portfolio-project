@@ -258,174 +258,70 @@
 
 
         /* =========================================
-           MATRIX BACKGROUND
+           MATRIX BACKGROUND — configurações da referência
         ========================================== */
 
-        const canvas =
-            document.getElementById("matrix-canvas");
+        document.addEventListener('DOMContentLoaded', function() {
+            const canvas = document.getElementById('matrix-canvas');
+            if (!canvas) return;
 
-        const ctx =
-            canvas.getContext("2d");
+            const ctx = canvas.getContext('2d');
 
-        let width;
-        let height;
-
-        const fontSize = 16;
-
-        let columns;
-        let drops;
-
-
-        /* Redimensionar Matrix */
-
-        function resizeMatrix() {
-
-            width =
-                canvas.width =
-                window.innerWidth;
-
-            height =
-                canvas.height =
-                window.innerHeight;
-
-            columns =
-                Math.floor(width / fontSize);
-
-            drops = [];
-
-            for (
-                let i = 0;
-                i < columns;
-                i++
-            ) {
-
-                drops[i] =
-                    Math.floor(
-                        Math.random() *
-                        (height / fontSize)
-                    );
-
+            function resizeCanvas() {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
             }
+            resizeCanvas();
 
-        }
+            const katakana = 'アァカサタナハマヤャラワガザダバパイィキシチニヒミリヰギジヂビピウゥクスツヌフムユュルグズブヅプエェケセテネヘメレヱゲゼデベペオォコソトノホモヨョロヲゴゾドボポヴッン';
+            const latin = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+            const nums = '0123456789';
+            const alphabet = katakana + latin + nums;
 
+            const fontSize = 14;
+            let columns = canvas.width / fontSize;
+            let drops = [];
 
-        resizeMatrix();
+            function initDrops() {
+                drops = Array(Math.floor(columns)).fill(1);
+            }
+            initDrops();
 
+            /* Mesma escala de cinco tons da referência, em azul. */
+            const blueShades = [
+                '#001a33',
+                '#00264d',
+                '#003366',
+                '#004080',
+                '#005099'
+            ];
 
-        window.addEventListener(
-            "resize",
-            resizeMatrix
-        );
+            function draw() {
+                ctx.fillStyle = 'rgba(0, 0, 0, 0.15)';
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
 
+                for (let i = 0; i < drops.length; i++) {
+                    const text = alphabet.charAt(Math.floor(Math.random() * alphabet.length));
+                    const shade = blueShades[Math.floor(Math.random() * blueShades.length)];
+                    ctx.fillStyle = shade;
+                    ctx.font = fontSize + 'px monospace';
+                    ctx.fillText(text, i * fontSize, drops[i] * fontSize);
 
-        /* Caracteres Matrix */
-
-        const matrixCharacters =
-            "アァカサタナハマヤャラワガザダバパ" +
-            "0123456789" +
-            "ABCDEFGHIJKLMNOPQRSTUVWXYZ" +
-            "abcdefghijklmnopqrstuvwxyz" +
-            "アイウエオカキクケコサシスセソ" +
-            "01";
-
-
-        /* Desenhar Matrix */
-
-        function drawMatrix() {
-
-            /*
-             * Fundo preto ligeiramente transparente.
-             * Cria o efeito de rasto dos caracteres.
-             */
-
-            ctx.fillStyle =
-                "rgba(0,0,0,0.035)";
-
-            ctx.fillRect(
-                0,
-                0,
-                width,
-                height
-            );
-
-
-            /* Fonte */
-
-            ctx.font =
-                fontSize + "px monospace";
-
-
-            /* Cor definida no CSS */
-
-            const matrixColor =
-                getComputedStyle(
-                    document.documentElement
-                )
-                .getPropertyValue(
-                    "--matrix-color"
-                )
-                .trim();
-
-
-            /* Colunas */
-
-            for (
-                let i = 0;
-                i < drops.length;
-                i++
-            ) {
-
-                const character =
-                    matrixCharacters[
-                        Math.floor(
-                            Math.random() *
-                            matrixCharacters.length
-                        )
-                    ];
-
-
-                ctx.fillStyle =
-                    matrixColor;
-
-                ctx.shadowColor = matrixColor;
-                ctx.shadowBlur = 9;
-
-                ctx.fillText(
-                    character,
-                    i * fontSize,
-                    drops[i] * fontSize
-                );
-
-
-                /* Reiniciar coluna */
-
-                if (
-                    drops[i] * fontSize > height &&
-                    Math.random() > 0.975
-                ) {
-
-                    drops[i] = 0;
-
+                    if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
+                        drops[i] = 0;
+                    }
+                    drops[i]++;
                 }
-
-
-                drops[i]++;
-
             }
 
-            ctx.shadowBlur = 0;
+            window.addEventListener('resize', () => {
+                resizeCanvas();
+                columns = canvas.width / fontSize;
+                initDrops();
+            });
 
-        }
-
-
-        /* Velocidade da Matrix */
-
-        setInterval(
-            drawMatrix,
-            50
-        );
-
+            setInterval(draw, 33);
+        });
     </script>
 
 </body>
