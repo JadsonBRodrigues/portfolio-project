@@ -72,13 +72,8 @@ body {
 
     text-align: center;
 
-    background:
-        radial-gradient(
-            circle at center,
-            rgba(0, 0, 0, 0.15) 0%,
-            rgba(0, 0, 0, 0.35) 45%,
-            rgba(0, 0, 0, 0.65) 100%
-        );
+    /* Mantém o canvas Matrix visível por trás do conteúdo. */
+    background: transparent;
 }
 
 .header-tops .container {
