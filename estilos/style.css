@@ -3,8 +3,8 @@
 ========================================================= */
 
 :root {
-    --accent-color: #368DB3;
-    --matrix-color: #004080;
+    --accent-color: #12d640;
+    --matrix-color: #006600;
 }
 
 
@@ -114,7 +114,7 @@ body {
     letter-spacing: 0;
 
     text-shadow:
-        0 0 8px rgba(39, 109, 143, 0.25),
+        0 0 8px rgba(18, 214, 64, 0.25),
         0 0 20px rgba(0, 0, 0, 0.8);
 }
 
@@ -267,7 +267,7 @@ body {
     color: var(--accent-color);
 
     text-shadow:
-        0 0 8px rgba(39, 109, 143, 0.6);
+        0 0 8px rgba(18, 214, 64, 0.6);
 }
 
 .nav-menu a:hover::after {
@@ -322,10 +322,10 @@ body {
 
     border-color: var(--accent-color);
 
-    background: rgba(39, 109, 143, 0.08);
+    background: rgba(18, 214, 64, 0.08);
 
     box-shadow:
-        0 0 12px rgba(39, 109, 143, 0.35);
+        0 0 12px rgba(18, 214, 64, 0.35);
 
     transform: translateY(-3px);
 }
@@ -465,7 +465,7 @@ body {
     padding-left: 25px;
 
     border-left:
-        2px solid rgba(39, 109, 143, 0.5);
+        2px solid rgba(18, 214, 64, 0.5);
 }
 
 
@@ -617,7 +617,7 @@ footer a {
         background: rgba(0, 0, 0, 0.96);
 
         border-left:
-            1px solid rgba(39, 109, 143, 0.25);
+            1px solid rgba(18, 214, 64, 0.25);
 
         z-index: 9998;
 
