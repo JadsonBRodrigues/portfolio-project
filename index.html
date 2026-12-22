@@ -287,13 +287,13 @@
             }
             initDrops();
 
-            /* Mesma escala de cinco tons da referência, em azul. */
-            const blueShades = [
-                '#001a33',
-                '#00264d',
-                '#003366',
-                '#004080',
-                '#005099'
+            /* Mesma escala de cinco tons verdes da referência. */
+            const greenShades = [
+                '#003300',
+                '#004d00',
+                '#006600',
+                '#008000',
+                '#009900'
             ];
 
             function draw() {
@@ -302,7 +302,7 @@
 
                 for (let i = 0; i < drops.length; i++) {
                     const text = alphabet.charAt(Math.floor(Math.random() * alphabet.length));
-                    const shade = blueShades[Math.floor(Math.random() * blueShades.length)];
+                    const shade = greenShades[Math.floor(Math.random() * greenShades.length)];
                     ctx.fillStyle = shade;
                     ctx.font = fontSize + 'px monospace';
                     ctx.fillText(text, i * fontSize, drops[i] * fontSize);
