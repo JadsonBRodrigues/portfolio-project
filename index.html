@@ -25,6 +25,32 @@
     <!-- Matrix Background -->
     <canvas id="matrix-canvas"></canvas>
 
+    <!-- TEMPORARY CACHE TEST — remover quando solicitado -->
+    <div id="temporary-glitch-test" style="
+        position: fixed;
+        left: 24px;
+        bottom: 24px;
+        z-index: 100000;
+        padding: 14px 18px;
+        background: #ff00b7;
+        color: #080008;
+        border: 3px dashed #00ffff;
+        box-shadow: 0 0 18px #ff00b7, 0 0 28px #00ffff;
+        font: 800 13px/1.4 monospace;
+        letter-spacing: 1px;
+        transform: rotate(-3deg);
+        animation: temporaryGlitchPulse 0.7s steps(2, end) infinite;
+    ">
+        ⚠ SYSTEM GLITCH ⚠<br>
+        0xJADSON // MATRIX BREACH
+    </div>
+    <style>
+        @keyframes temporaryGlitchPulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.55; }
+        }
+    </style>
+
     <!-- Mobile Menu Button -->
     <button class="mobile-nav-toggle" aria-label="Abrir menu">
         <i class="bx bx-menu"></i>
