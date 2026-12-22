@@ -181,99 +181,53 @@ body {
 
 
 /* =========================================================
-   MENU DE NAVEGAÇÃO
+   MENU DE NAVEGAÇÃO — tipografia e espaçamento da referência
 ========================================================= */
 
 .nav-menu {
+    padding-top: 10px;
     position: fixed;
     top: 0;
     right: 0;
     z-index: 998;
-
-    width: auto;
-    margin: 0;
-    padding-top: 10px;
 }
 
-.nav-menu ul {
+.nav-menu * {
     margin: 0;
-    padding: 0 40px 0 0;
-
+    padding: 0;
     list-style: none;
-    display: flex;
-    align-items: center;
-    justify-content: flex-end;
-    flex-wrap: nowrap;
-    gap: 0;
 }
 
-.nav-menu li {
+.nav-menu > ul {
+    text-align: right;
+    padding-right: 40px;
+}
+
+.nav-menu > ul > li {
     position: relative;
+    white-space: nowrap;
+    display: inline-block;
 }
-
-
-/* Links */
 
 .nav-menu a {
+    display: block;
     position: relative;
-
-    display: inline-block;
-
-    padding: 10px 12px;
-
-    color: rgba(255, 255, 255, 0.78);
-
-    text-decoration: none;
-
-    font-family: "Raleway", sans-serif;
-
+    color: rgba(255, 255, 255, 0.7);
+    padding: 10px 15px;
+    transition: 0.3s;
     font-size: 14px;
-    font-weight: 600;
-
+    font-family: "Open Sans", sans-serif;
     text-transform: uppercase;
-
-    letter-spacing: 0.5px;
-
-    transition:
-        color 0.3s ease,
-        text-shadow 0.3s ease;
+    font-weight: 600;
+    text-decoration: none;
 }
 
-
-/* Linha por baixo do menu */
-
-.nav-menu a::after {
-    content: "";
-
-    position: absolute;
-
-    left: 50%;
-    bottom: 0;
-
-    width: 0;
-    height: 2px;
-
-    background: var(--accent-color);
-
-    transform: translateX(-50%);
-
-    transition: width 0.3s ease;
-}
-
-
-/* Hover */
-
-.nav-menu a:hover {
+.nav-menu a:hover,
+.nav-menu .active > a,
+.nav-menu li:hover > a {
     color: var(--accent-color);
-
-    text-shadow:
-        0 0 8px rgba(18, 214, 64, 0.6);
+    text-decoration: none;
 }
-
-.nav-menu a:hover::after {
-    width: 100%;
-}
-
 
 /* =========================================================
    SOCIAL LINKS
@@ -556,19 +510,6 @@ footer a {
 
     .header-tops h2 {
         font-size: 21px;
-    }
-
-    .nav-menu {
-        padding-top: 8px;
-    }
-
-    .nav-menu ul {
-        padding-right: 20px;
-    }
-
-    .nav-menu a {
-        padding: 10px 8px;
-        font-size: 12px;
     }
 
 }
