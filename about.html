@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About - Jadson Falcão</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg?v=20261223">
+  <link href="https://fonts.googleapis.com/css?family=Open+Sans:300,300i,400,400i,600,600i,700,700i|Raleway:300,300i,400,400i,500,500i,600,600i,700,700i|Poppins:300,300i,400,400i,500,500i,600,600i,700,700i" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="estilos/style.css?v=about-page">
+  <style>
+    .about-section { padding: 40px 0; }
+    .profile-container { max-width: 400px; margin: 0 auto 30px; perspective: 1000px; }
+    .profile-placeholder {
+      min-height: 300px; display: flex; align-items: center; justify-content: center;
+      border-radius: 15px; border: 2px solid #12d640;
+      background: rgba(0,0,0,.55); box-shadow: 0 0 30px rgba(18,214,64,.3);
+      color: #12d640; font: 700 88px "Poppins", sans-serif; letter-spacing: 3px;
+      transition: transform .6s;
+    }
+    .profile-placeholder:hover { transform: rotateY(8deg); }
+    .about-info-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 20px; margin-top: 30px; }
+    .info-card {
+      min-width: 0; padding: 20px; display: flex; flex-direction: column;
+      border: 1px solid rgba(18,214,64,.16); border-radius: 12px;
+      background: rgba(0,0,0,.55); transition: all .3s ease;
+    }
+    .info-card:hover { transform: translateY(-5px); box-shadow: 0 5px 15px rgba(18,214,64,.2); border-color: rgba(18,214,64,.4); }
+    .info-icon {
+      width: 40px; height: 40px; display: inline-flex; align-items: center; justify-content: center;
+      margin-bottom: 15px; border-radius: 50%; background: rgba(18,214,64,.1);
+      color: #12d640; font-size: 20px;
+    }
+    .info-title { margin-bottom: 5px; color: #12d640; font-size: 15px; font-weight: 600; }
+    .info-value { color: #fff; font-size: 14px; line-height: 1.6; overflow-wrap: anywhere; }
+    .about-content {
+      width: 100%; margin-bottom: 30px; padding: 30px; border: 1px solid rgba(18,214,64,.16);
+      border-radius: 15px; background: rgba(0,0,0,.62); box-shadow: 0 0 30px rgba(18,214,64,.1);
+      backdrop-filter: blur(5px);
+    }
+    .about-content h3 { position: relative; margin-bottom: 20px; padding-bottom: 10px; color: #12d640; font-size: 24px; }
+    .about-content h3:after {
+      content: ""; position: absolute; bottom: 0; left: 0; width: 30px; height: 2px;
+      background: #12d640; box-shadow: 0 0 10px rgba(18,214,64,.5);
+    }
+    .about-content p { margin-bottom: 20px; color: #fff; font-size: 16px; line-height: 1.8; text-align: justify; }
+    .skills-content { margin-top: 30px; }
+    .skills-title { margin-bottom: 20px; color: #12d640; font-size: 20px; }
+    .skill-tags { display: flex; flex-wrap: wrap; gap: 10px; }
+    .skill-tag {
+      display: inline-block; margin-bottom: 5px; padding: 8px 16px; border-radius: 20px;
+      background: rgba(18,214,64,.1); color: #12d640; font-size: 14px; transition: all .3s ease;
+    }
+    .skill-tag:hover { transform: translateY(-3px); background: rgba(18,214,64,.2); }
+    .section-title h2 { position: relative; display: inline-block; margin-bottom: 25px; font-weight: 700; }
+    .section-title h2:after {
+      content: ""; position: absolute; left: 0; bottom: -10px; width: 50px; height: 3px;
+      background: #12d640; box-shadow: 0 0 10px rgba(18,214,64,.5); transition: width .4s;
+    }
+    .section-title:hover h2:after { width: 100%; }
+    @media (max-width: 768px) {
+      .about-content { padding: 20px; }
+      .about-info-grid { grid-template-columns: 1fr; }
+      .about-content h3 { font-size: 20px; }
+      .section-title h2 { font-size: 24px; }
+    }
+    @media (max-width: 576px) {
+      .about-content { padding: 15px; }
+      .profile-placeholder { min-height: 220px; }
+      .about-content p { font-size: 15px; }
+      .info-card { padding: 15px; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="matrix-canvas"></canvas>
+  <button class="mobile-nav-toggle" aria-label="Open menu"><i class="bx bx-menu"></i></button>
+  <nav class="nav-menu">
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li class="active"><a href="about.html">About</a></li>
+      <li><a href="education.html">Education</a></li>
+      <li><a href="experience.html">Experience</a></li>
+      <li><a href="projects.html">Projects</a></li>
+      <li><a href="skills.html">Skills</a></li>
+      <li><a href="links.html">Resume &amp; Links</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </nav>
+
+  <main id="main" class="inner-page">
+    <div class="container">
+      <div class="section-title text-center">
+        <h2>About Me</h2>
+      </div>
+      <div class="row about-section align-items-start">
+        <div class="col-lg-4">
+          <div class="profile-container">
+            <div class="profile-placeholder" aria-label="Jadson Falcão initials">JF</div>
+          </div>
+          <div class="about-info-grid">
+            <div class="info-card">
+              <div class="info-icon"><i class="bx bx-map"></i></div>
+              <div class="info-title">Location</div>
+              <div class="info-value">Portugal</div>
+            </div>
+            <div class="info-card">
+              <div class="info-icon"><i class="bx bx-network-chart"></i></div>
+              <div class="info-title">Main Focus</div>
+              <div class="info-value">Network Engineering &amp; IT Infrastructure</div>
+            </div>
+            <div class="info-card">
+              <div class="info-icon"><i class="bx bx-book"></i></div>
+              <div class="info-title">Current Education</div>
+              <div class="info-value">Network &amp; Computer Systems, ATEC</div>
+            </div>
+            <div class="info-card">
+              <div class="info-icon"><i class="bx bx-graduation"></i></div>
+              <div class="info-title">Previous Degree</div>
+              <div class="info-value">Bachelor's Degree in Journalism</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-8">
+          <div class="about-content">
+            <h3>Network &amp; Systems Professional</h3>
+            <p>I am an IT professional in the early stages of my career, currently completing a technical-specialist course in Network and Computer Systems Management at ATEC, in Portugal. My main interests are network engineering, infrastructure and systems administration.</p>
+            <p>Through hands-on labs and academic projects, I have been developing practical skills in configuring, administering and troubleshooting Cisco and Fortinet environments, as well as Linux and Windows Server systems. I have also worked with network monitoring, virtualization and infrastructure services.</p>
+            <p>Before moving into IT, I graduated in Journalism and worked in communication and customer support. That experience strengthened my communication, analytical thinking and problem-solving skills — qualities I bring to technical teams and infrastructure projects.</p>
+            <div class="skills-content">
+              <div class="skills-title">Core Competencies</div>
+              <div class="skill-tags">
+                <span class="skill-tag">Network Infrastructure</span>
+                <span class="skill-tag">Cisco</span>
+                <span class="skill-tag">FortiGate</span>
+                <span class="skill-tag">TCP/IP</span>
+                <span class="skill-tag">Routing &amp; Switching</span>
+                <span class="skill-tag">Linux</span>
+                <span class="skill-tag">Windows Server</span>
+                <span class="skill-tag">Zabbix</span>
+                <span class="skill-tag">Virtualization</span>
+                <span class="skill-tag">Network Security</span>
+                <span class="skill-tag">Troubleshooting</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+    <script>
+
+        /* =========================================
+           TYPED TEXT EFFECT
+        ========================================== */
+
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const typedElement = document.querySelector(".typed");
+
+            if (typedElement) {
+
+                const items = typedElement
+                    .getAttribute("data-typed-items")
+                    .split(",");
+
+                let itemIndex = 0;
+                let charIndex = 0;
+                let deleting = false;
+
+                function typeEffect() {
+
+                    const currentText = items[itemIndex];
+
+                    if (!deleting) {
+
+                        typedElement.textContent =
+                            currentText.substring(0, charIndex + 1);
+
+                        charIndex++;
+
+                        if (charIndex === currentText.length) {
+
+                            deleting = true;
+
+                            setTimeout(typeEffect, 1800);
+
+                            return;
+                        }
+
+                    } else {
+
+                        typedElement.textContent =
+                            currentText.substring(0, charIndex - 1);
+
+                        charIndex--;
+
+                        if (charIndex === 0) {
+
+                            deleting = false;
+
+                            itemIndex++;
+
+                            if (itemIndex >= items.length) {
+                                itemIndex = 0;
+                            }
+
+                        }
+
+                    }
+
+                    setTimeout(
+                        typeEffect,
+                        deleting ? 50 : 90
+                    );
+                }
+
+                typeEffect();
+            }
+
+
+            /* =========================================
+               MOBILE MENU
+            ========================================== */
+
+            const menuButton =
+                document.querySelector(".mobile-nav-toggle");
+
+            const nav =
+                document.querySelector(".nav-menu");
+
+            if (menuButton && nav) {
+
+                menuButton.addEventListener("click", function () {
+
+                    document.body.classList.toggle(
+                        "mobile-nav-active"
+                    );
+
+                    const icon =
+                        menuButton.querySelector("i");
+
+                    if (
+                        document.body.classList.contains(
+                            "mobile-nav-active"
+                        )
+                    ) {
+
+                        icon.classList.remove("bx-menu");
+                        icon.classList.add("bx-x");
+
+                    } else {
+
+                        icon.classList.remove("bx-x");
+                        icon.classList.add("bx-menu");
+
+                    }
+
+                });
+
+
+                /* Fechar menu ao clicar num link */
+
+                nav.querySelectorAll("a").forEach(function (link) {
+
+                    link.addEventListener("click", function () {
+
+                        document.body.classList.remove(
+                            "mobile-nav-active"
+                        );
+
+                        const icon =
+                            menuButton.querySelector("i");
+
+                        icon.classList.remove("bx-x");
+                        icon.classList.add("bx-menu");
+
+                    });
+
+                });
+
+            }
+
+        });
+
+
+        /* =========================================
+           MATRIX BACKGROUND — configurações da referência
+        ========================================== */
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const canvas = document.getElementById('matrix-canvas');
+            if (!canvas) return;
+
+            const ctx = canvas.getContext('2d');
+
+            function resizeCanvas() {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            }
+            resizeCanvas();
+
+            const katakana = 'アァカサタナハマヤャラワガザダバパイィキシチニヒミリヰギジヂビピウゥクスツヌフムユュルグズブヅプエェケセテネヘメレヱゲゼデベペオォコソトノホモヨョロヲゴゾドボポヴッン';
+            const latin = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+            const nums = '0123456789';
+            const alphabet = katakana + latin + nums;
+
+            const fontSize = 14;
+            let columns = canvas.width / fontSize;
+            let drops = [];
+
+            function initDrops() {
+                drops = Array(Math.floor(columns)).fill(1);
+            }
+            initDrops();
+
+            /* Mesma escala de cinco tons verdes da referência. */
+            const greenShades = [
+                '#003300',
+                '#004d00',
+                '#006600',
+                '#008000',
+                '#009900'
+            ];
+
+            function draw() {
+                ctx.fillStyle = 'rgba(0, 0, 0, 0.15)';
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+                for (let i = 0; i < drops.length; i++) {
+                    const text = alphabet.charAt(Math.floor(Math.random() * alphabet.length));
+                    const shade = greenShades[Math.floor(Math.random() * greenShades.length)];
+                    ctx.fillStyle = shade;
+                    ctx.font = fontSize + 'px monospace';
+                    ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+
+                    if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
+                        drops[i] = 0;
+                    }
+                    drops[i]++;
+                }
+            }
+
+            window.addEventListener('resize', () => {
+                resizeCanvas();
+                columns = canvas.width / fontSize;
+                initDrops();
+            });
+
+            setInterval(draw, 33);
+        });
+    </script>
+</body>
+</html>
