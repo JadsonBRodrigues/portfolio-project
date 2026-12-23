@@ -134,7 +134,7 @@
 
         function drawMatrix() {
 
-            ctx.fillStyle = "rgba(0, 0, 0, 0.08)";
+            ctx.fillStyle = "rgba(0, 0, 0, 0.15)";
 
             ctx.fillRect(
                 0,
@@ -143,8 +143,13 @@
                 height
             );
 
-
-            ctx.fillStyle = "#00ff41";
+            const greenShades = [
+                "#004000",
+                "#005900",
+                "#007500",
+                "#009000",
+                "#00aa00"
+            ];
 
             ctx.font = "16px monospace";
 
@@ -157,6 +162,8 @@
                             Math.random() * characters.length
                         )
                     ];
+
+                ctx.fillStyle = greenShades[Math.floor(Math.random() * greenShades.length)];
 
 
                 ctx.fillText(
