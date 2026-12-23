@@ -222,10 +222,14 @@ body {
 }
 
 .nav-menu a:hover,
-.nav-menu .active > a,
 .nav-menu li:hover > a {
     color: #12d640;
     text-decoration: none;
+}
+
+.nav-menu .active > a,
+.nav-menu .active > a:hover {
+    color: #fff;
 }
 
 /* =========================================================
@@ -567,9 +571,13 @@ footer a {
     }
 
     .nav-menu a:hover,
-    .nav-menu .active > a,
     .nav-menu li:hover > a {
         color: #12d640;
+    }
+
+    .nav-menu .active > a,
+    .nav-menu .active > a:hover {
+        color: #fff;
     }
 
     .mobile-nav-toggle.mobile-nav-active i {
