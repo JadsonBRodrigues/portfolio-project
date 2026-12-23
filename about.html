@@ -47,10 +47,10 @@
     .about-content p { margin-bottom: 20px; color: #fff; font-size: 16px; line-height: 1.8; text-align: justify; }
     .skills-content { margin-top: 30px; }
     .skills-title { margin-bottom: 20px; color: #12d640; font-size: 20px; }
-    .skill-tags { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+    .skill-tags { display: grid; grid-template-columns: repeat(3, max-content); justify-content: start; gap: 10px; }
     .skill-tag {
-      display: flex; align-items: center; justify-content: center; min-width: 0;
-      min-height: 38px; margin: 0; padding: 8px 12px; border-radius: 20px;
+      display: inline-flex; align-items: center; justify-content: center; justify-self: start;
+      width: max-content; min-height: 38px; margin: 0; padding: 8px 12px; border-radius: 20px;
       background: rgba(18,214,64,.1); color: #12d640; font-size: 14px;
       text-align: center; transition: all .3s ease;
     }
@@ -72,7 +72,7 @@
       .profile-placeholder { min-height: 220px; }
       .about-content p { font-size: 15px; }
       .info-card { padding: 15px; }
-      .skill-tags { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .skill-tags { grid-template-columns: repeat(2, max-content); }
     }
   </style>
 </head>
