@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>Under Construction | Jadson Rodrigues</title>
+  <link rel="icon" type="image/svg+xml" href="/portfolio-project/favicon.svg?v=20261223">
+  <link href="https://fonts.googleapis.com/css?family=Open+Sans:400,600,700|Raleway:400,500,600,700|Poppins:400,600,700" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="/portfolio-project/estilos/style.css?v=nav-semibold-20261222">
+  <style>
+    .construction-page {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 100px 24px 50px;
+      text-align: center;
+      background: rgba(0,0,0,.42);
+    }
+    .construction-content {
+      width: min(100%, 720px);
+      padding: 58px 42px;
+      border: 1px solid rgba(18,214,64,.28);
+      border-radius: 16px;
+      background: rgba(0,0,0,.78);
+      box-shadow: 0 0 35px rgba(18,214,64,.12);
+      backdrop-filter: blur(5px);
+    }
+    .construction-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 76px;
+      height: 76px;
+      margin-bottom: 24px;
+      border: 1px solid rgba(18,214,64,.45);
+      border-radius: 50%;
+      color: #12d640;
+      font-size: 38px;
+      box-shadow: 0 0 24px rgba(18,214,64,.18);
+    }
+    .construction-kicker {
+      margin-bottom: 12px;
+      color: #12d640;
+      font: 600 12px "Open Sans",sans-serif;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+    }
+    .construction-content h1 {
+      margin-bottom: 18px;
+      color: #fff;
+      font: 700 clamp(30px,5vw,46px) "Poppins",sans-serif;
+    }
+    .construction-content h1 span { color: #12d640; }
+    .construction-content p {
+      max-width: 540px;
+      margin: 0 auto 30px;
+      color: rgba(255,255,255,.78);
+      font: 400 16px/1.8 "Raleway",sans-serif;
+    }
+    .construction-actions {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+    .construction-actions a {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 22px;
+      border: 1px solid #12d640;
+      border-radius: 4px;
+      color: #12d640;
+      font: 600 13px "Open Sans",sans-serif;
+      letter-spacing: .5px;
+      text-decoration: none;
+      transition: .3s ease;
+    }
+    .construction-actions a.primary,
+    .construction-actions a:hover {
+      background: #12d640;
+      color: #000;
+      box-shadow: 0 0 18px rgba(18,214,64,.25);
+    }
+    @media (max-width: 768px) {
+      .construction-page { padding-top: 85px; }
+      .construction-content { padding: 42px 24px; }
+      .construction-content p { font-size: 15px; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="matrix-canvas" aria-hidden="true"></canvas>
+
+  <button class="mobile-nav-toggle" aria-label="Open menu">
+    <i class="bx bx-menu"></i>
+  </button>
+
+  <nav class="nav-menu" aria-label="Main navigation">
+    <ul>
+      <li><a href="/portfolio-project/index.html">Home</a></li>
+      <li><a href="/portfolio-project/about.html">About</a></li>
+      <li><a href="/portfolio-project/education.html">Education</a></li>
+      <li><a href="/portfolio-project/experience.html">Experience</a></li>
+      <li><a href="/portfolio-project/projects.html">Projects</a></li>
+      <li><a href="/portfolio-project/skills.html">Skills</a></li>
+      <li><a href="/portfolio-project/links.html">Resume &amp; Links</a></li>
+      <li><a href="/portfolio-project/contact.html">Contact</a></li>
+    </ul>
+  </nav>
+
+  <main class="construction-page">
+    <section class="construction-content">
+      <div class="construction-icon"><i class="bx bx-code-alt"></i></div>
+      <div class="construction-kicker">Portfolio update in progress</div>
+      <h1>Under <span>Construction</span></h1>
+      <p>This page is currently being developed. I'm working on adding new content and will make it available soon.</p>
+      <div class="construction-actions">
+        <a class="primary" href="/portfolio-project/index.html"><i class="bx bx-home-alt"></i> Back to Home</a>
+        <a href="/portfolio-project/about.html"><i class="bx bx-user"></i> About Me</a>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      const menuButton = document.querySelector(".mobile-nav-toggle");
+      const nav = document.querySelector(".nav-menu");
+      if (menuButton && nav) {
+        menuButton.addEventListener("click", function () {
+          document.body.classList.toggle("mobile-nav-active");
+          const icon = menuButton.querySelector("i");
+          icon.classList.toggle("bx-menu");
+          icon.classList.toggle("bx-x");
+        });
+        nav.querySelectorAll("a").forEach(function (link) {
+          link.addEventListener("click", function () {
+            document.body.classList.remove("mobile-nav-active");
+            const icon = menuButton.querySelector("i");
+            icon.classList.remove("bx-x");
+            icon.classList.add("bx-menu");
+          });
+        });
+      }
+
+      const canvas = document.getElementById("matrix-canvas");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      const alphabet = "アァカサタナハマヤャラワガザダバパイィキシチニヒミリヰギジヂビピウゥクスツヌフムユュルグズブヅプエェケセテネヘメレヱゲゼデベペオォコソトノホモヨョロヲゴゾドボポヴッンABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+      const fontSize = 14;
+      let columns = 0;
+      let drops = [];
+      function resizeCanvas() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        columns = Math.floor(canvas.width / fontSize);
+        drops = Array(columns).fill(1);
+      }
+      function draw() {
+        ctx.fillStyle = "rgba(0,0,0,.15)";
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        const shades = ["#004000","#005900","#007500","#009000","#00aa00"];
+        for (let i = 0; i < drops.length; i++) {
+          ctx.fillStyle = shades[Math.floor(Math.random() * shades.length)];
+          ctx.font = fontSize + "px monospace";
+          ctx.fillText(alphabet.charAt(Math.floor(Math.random() * alphabet.length)), i * fontSize, drops[i] * fontSize);
+          if (drops[i] * fontSize > canvas.height && Math.random() > .975) drops[i] = 0;
+          drops[i]++;
+        }
+      }
+      resizeCanvas();
+      window.addEventListener("resize", resizeCanvas);
+      window.setInterval(draw, 33);
+    })();
+  </script>
+</body>
+</html>
